@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Chelsea's gallery — click images to open full-size previews with CSS-only lightbox."
+    />
+    <title>Chelsea | Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Modal via :target */
+      .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9);
+        align-items: center;
+        justify-content: center;
+        z-index: 50;
+        padding: 2rem;
+      }
+      .lightbox:target {
+        display: flex;
+      }
+      .lightbox img {
+        max-height: 85vh;
+        max-width: 95vw;
+        border-radius: 8px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      }
+      /* caption */
+      .caption {
+        color: #ddd;
+        margin-top: 0.75rem;
+        font-size: 0.95rem;
+        text-align: center;
+      }
+      /* grid hover */
+      .thumb:hover {
+        transform: translateY(-6px) scale(1.02);
+      }
+      .thumb {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body class="bg-black text-white">
+    <header class="py-8 px-6 text-center border-b border-gray-800">
+      <h1 class="text-3xl md:text-4xl font-bold text-pink-400">
+        Interactive <span class="text-blue-400">Gallery</span>
+      </h1>
+      <p class="text-gray-400 mt-2">
+        Tap / Click an image to preview — no JavaScript used.
+      </p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-10">
+      <section
+        aria-label="Gallery grid"
+        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"
+      >
+        <!-- thumbnails link to anchors that open the :target modal -->
+        <figure class="thumb bg-gray-900">
+          <a href="#img1"
+            ><img
+              src="MAY24_PRO_GS-245-100-534-G_01_1_d3a2c003-f4f8-4428-8727-8c272c1dfe35.webp"
+              alt="Elegant necklace"
+              class="w-full h-48 object-cover"
+          /></a>
+          <figcaption class="sr-only">Elegant necklace</figcaption>
+        </figure>
+
+        <figure class="thumb bg-gray-200">
+          <a href="#img2"
+            ><img
+              src="th (1).jpg"
+              alt="Pearl earrings"
+              class="w-full h-48 object-cover"
+          /></a>
+        </figure>
+
+        <figure class="thumb bg-gray-200">
+          <a href="#img3"
+            ><img
+              src="th (3).jpg"
+              alt="Luxury bracelet"
+              class="w-full h-48 object-cover"
+          /></a>
+        </figure>
+
+        <figure class="thumb bg-gray-200">
+          <a href="#img4"
+            ><img
+              src="OIP (4).webp"
+              alt="Styled product shot"
+              class="w-full h-48 object-cover"
+          /></a>
+        </figure>
+      </section>
+    </main>
+
+    <!-- Modals (CSS only) -->
+    <aside id="img1" class="lightbox" aria-hidden="false">
+      <div class="text-center">
+        <a class="inline-block mb-4 text-sm text-gray-200" href="#!">Close ✕</a>
+        <img src="https://i.imgur.com/X4N1P5x.jpg" alt="Elegant necklace" />
+        <div class="caption">Elegant necklace — polished gold finish</div>
+        <a class="sr-only" href="#gallery">Back to gallery</a>
+      </div>
+    </aside>
+
+    <aside id="img2" class="lightbox">
+      <div class="text-center">
+        <a class="inline-block mb-4 text-sm text-gray-200" href="#!">Close ✕</a>
+        <img src="th (1).jpg" alt="Pearl earrings" />
+        <div class="caption">Pearl earrings — classic simplicity</div>
+      </div>
+    </aside>
+
+    <aside id="img3" class="lightbox">
+      sss
+      <div class="text-center">
+        <a class="inline-block mb-4 text-sm text-gray-400" href="#!">Close ✕</a>
+        <img src="https://i.imgur.com/aOqQkOr.jpg" alt="Luxury bracelet" />
+        <div class="caption">Luxury bracelet — subtle sparkle</div>
+      </div>
+    </aside>
+
+    <aside id="img4" class="lightbox">
+      <div class="text-center">
+        <a class="inline-block mb-4 text-sm text-gray-400" href="#!">Close ✕</a>
+        <img src="https://i.imgur.com/SGZX6o7.jpg" alt="Styled product shot" />
+        <div class="caption">Styled product shot — editorial feel</div>
+      </div>
+    </aside>
+  </body>
+</html>
